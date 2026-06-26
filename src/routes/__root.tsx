@@ -77,19 +77,29 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Lovable App" },
-      { name: "description", content: "Lovable Generated Project" },
-      { name: "author", content: "Lovable" },
-      { property: "og:title", content: "Lovable App" },
-      { property: "og:description", content: "Lovable Generated Project" },
+      { title: "StrateGen — Premium websites & lead systems for local businesses in India" },
+      {
+        name: "description",
+        content:
+          "StrateGen designs websites, local visibility systems and conversion flows that turn online attention into calls and enquiries for local service businesses in India.",
+      },
+      { name: "author", content: "StrateGen" },
+      { property: "og:title", content: "StrateGen — Premium digital systems for local businesses" },
+      {
+        property: "og:description",
+        content:
+          "Premium websites and lead systems that turn searches into enquiries for clinics, salons, gyms, institutes and other local service businesses in India.",
+      },
       { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary" },
-      { name: "twitter:site", content: "@Lovable" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [
+      { rel: "stylesheet", href: appCss },
+      { rel: "preconnect", href: "https://fonts.googleapis.com" },
+      { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
         rel: "stylesheet",
-        href: appCss,
+        href: "https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;700;800&family=Inter:wght@400;500;600;700&display=swap",
       },
     ],
   }),
