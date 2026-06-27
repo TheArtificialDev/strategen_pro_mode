@@ -6,6 +6,11 @@ import { ProcessSteps } from "../components/ProcessSteps";
 import { FaqAccordion } from "../components/FaqAccordion";
 import systemVisual from "../assets/system-visual.jpg";
 import { ArrowUpRight } from "lucide-react";
+import { AnimatedText } from "../components/ui/AnimatedText";
+import { AuroraBackground } from "../components/ui/AuroraBackground";
+import { ShimmerButton } from "../components/ui/ShimmerButton";
+import { FadeIn, FadeInStagger, FadeInStaggerItem } from "../components/ui/FadeIn";
+import { BentoGrid, BentoGridItem } from "../components/ui/BentoGrid";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -65,46 +70,54 @@ function Home() {
       <SiteHeader />
 
       {/* Hero */}
-      <section className="pt-24 pb-24 px-6">
-        <div className="max-w-7xl mx-auto">
-          <span className="inline-block py-1 px-3 rounded-full bg-brand/10 text-brand text-xs font-bold uppercase tracking-widest mb-6">
-            For local businesses in India
-          </span>
-          <h1 className="font-display text-5xl md:text-7xl lg:text-8xl font-extrabold leading-[0.95] tracking-tight max-w-5xl">
-            We build the <span className="text-brand">engine</span>, you drive the growth.
-          </h1>
-          <p className="mt-8 text-xl text-slate-500 leading-relaxed max-w-2xl">
-            StrateGen designs websites, local visibility systems and conversion flows that help
-            local service businesses get more calls, enquiries and trust from the right customers.
-          </p>
-          <div className="mt-10 flex flex-col sm:flex-row items-start sm:items-center gap-6">
-            <Link
-              to="/contact"
-              className="inline-flex items-center gap-2 bg-dark text-white px-8 py-4 rounded-xl font-bold text-lg hover:bg-brand transition-colors"
-            >
-              Book a strategy call
-              <ArrowUpRight className="size-5" />
-            </Link>
-            <Link to="/pricing" className="text-sm font-semibold text-slate-600 hover:text-brand">
-              See packages →
-            </Link>
-          </div>
+      <AuroraBackground className="pt-24 pb-24 px-6 md:pt-32">
+        <div className="max-w-7xl mx-auto flex flex-col items-center text-center">
+          <FadeIn delay={0.2} direction="down">
+            <span className="inline-block py-1 px-3 rounded-full bg-brand/10 text-brand text-xs font-bold uppercase tracking-widest mb-6">
+              For local businesses in India
+            </span>
+          </FadeIn>
+          <AnimatedText
+            text="We build the engine, you drive the growth."
+            className="font-display text-5xl md:text-7xl lg:text-8xl font-extrabold leading-[0.95] tracking-tight max-w-5xl justify-center"
+          />
+          <FadeIn delay={0.6}>
+            <p className="mt-8 text-xl text-slate-600 font-medium leading-relaxed max-w-2xl mx-auto">
+              StrateGen designs websites, local visibility systems and conversion flows that help
+              local service businesses get more calls, enquiries and trust from the right customers.
+            </p>
+          </FadeIn>
+          <FadeIn delay={0.8}>
+            <div className="mt-10 flex flex-col sm:flex-row items-center gap-6 justify-center">
+              <Link to="/contact">
+                <ShimmerButton className="text-lg font-bold">
+                  Book a strategy call
+                  <ArrowUpRight className="size-5 ml-2" />
+                </ShimmerButton>
+              </Link>
+              <Link to="/pricing" className="text-sm font-semibold text-slate-600 hover:text-brand transition-colors">
+                See packages →
+              </Link>
+            </div>
+          </FadeIn>
 
-          <div className="mt-16 pt-8 border-t border-[color:var(--color-border)] grid grid-cols-2 md:grid-cols-4 gap-6 text-sm text-slate-500">
-            {["Conversion-focused builds", "Built for local businesses", "Fast & mobile-first", "Clear pricing, structured delivery"].map((t) => (
-              <div key={t} className="flex items-start gap-2">
-                <span className="text-brand mt-0.5">◆</span>
-                <span className="font-medium text-slate-600">{t}</span>
-              </div>
-            ))}
-          </div>
+          <FadeIn delay={1.0}>
+            <div className="mt-16 pt-8 border-t border-[color:var(--color-border)] flex flex-wrap justify-center gap-4 md:gap-8 text-sm text-slate-500 w-full max-w-4xl">
+              {["Conversion-focused builds", "Built for local businesses", "Fast & mobile-first", "Clear pricing, structured delivery"].map((t) => (
+                <div key={t} className="flex items-center gap-2">
+                  <span className="text-brand">◆</span>
+                  <span className="font-medium text-slate-600">{t}</span>
+                </div>
+              ))}
+            </div>
+          </FadeIn>
         </div>
-      </section>
+      </AuroraBackground>
 
       {/* Problem */}
-      <section className="py-24 bg-slate-50 border-y border-[color:var(--color-border)]">
+      <section className="py-24 bg-slate-50 border-y border-[color:var(--color-border)] overflow-hidden">
         <div className="max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-16 items-center">
-          <div className="rounded-3xl overflow-hidden shadow-2xl shadow-slate-200/60 outline-1 -outline-offset-1 outline-black/5">
+          <FadeIn direction="right" className="rounded-3xl overflow-hidden shadow-2xl shadow-slate-200/60 outline-1 -outline-offset-1 outline-black/5 hover:-translate-y-2 transition-transform duration-500">
             <img
               src={systemVisual}
               alt="An organized architect's binder grid representing structured digital systems"
@@ -113,8 +126,8 @@ function Home() {
               loading="lazy"
               className="w-full h-full object-cover aspect-[4/3]"
             />
-          </div>
-          <div>
+          </FadeIn>
+          <FadeIn direction="left">
             <span className="text-xs font-bold uppercase tracking-widest text-brand">The real problem</span>
             <h2 className="font-display text-4xl md:text-5xl font-extrabold mt-3 mb-6 leading-[1.05]">
               Most businesses don't have a website problem. They have a trust and conversion problem.
@@ -125,62 +138,67 @@ function Home() {
               leave. StrateGen fixes that by building a digital system that makes the business easy
               to trust, easy to understand and easy to contact.
             </p>
-            <ul className="space-y-4">
+            <FadeInStagger className="space-y-4" staggerDelay={0.15}>
               {[
                 ["Invisible online", "Competitors get the calls while you sit on page two."],
                 ["Dead-end websites", "Polished pages that capture zero enquiries."],
                 ["Slow follow-up", "Leads cool down because there is no system behind the form."],
               ].map(([h, b]) => (
-                <li key={h} className="flex gap-4">
+                <FadeInStaggerItem key={h} className="flex gap-4">
                   <div className="shrink-0 size-6 rounded-full bg-brand/10 text-brand flex items-center justify-center font-bold text-xs">!</div>
                   <p className="text-slate-600"><strong className="text-dark">{h}:</strong> {b}</p>
-                </li>
+                </FadeInStaggerItem>
               ))}
-            </ul>
-          </div>
+            </FadeInStagger>
+          </FadeIn>
         </div>
       </section>
 
       {/* Services */}
       <section className="py-24 px-6">
         <div className="max-w-7xl mx-auto">
-          <div className="max-w-3xl mb-16">
+          <FadeIn className="max-w-3xl mb-16">
             <span className="text-xs font-bold uppercase tracking-widest text-brand">What StrateGen builds</span>
             <h2 className="font-display text-4xl md:text-5xl font-extrabold mt-3 leading-[1.05]">
               A digital system, not a one-off website.
             </h2>
-          </div>
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {SERVICES.map((s, i) => (
-              <div
-                key={s.t}
-                className="p-8 rounded-3xl border border-[color:var(--color-border)] hover:border-brand/40 transition-colors bg-white"
-              >
-                <div className="font-display text-3xl font-extrabold text-brand/30 mb-6">
-                  0{i + 1}
-                </div>
-                <h3 className="font-display text-xl font-bold mb-3 text-dark">{s.t}</h3>
-                <p className="text-slate-500 text-sm leading-relaxed">{s.d}</p>
-              </div>
-            ))}
-            <Link
-              to="/services"
-              className="p-8 rounded-3xl bg-dark text-white flex flex-col justify-between hover:bg-brand transition-colors"
-            >
-              <span className="text-xs font-bold uppercase tracking-widest opacity-70">Explore</span>
-              <div className="flex items-end justify-between mt-12">
-                <span className="font-display text-2xl font-bold leading-tight">All services →</span>
-                <ArrowUpRight className="size-6" />
-              </div>
-            </Link>
-          </div>
+          </FadeIn>
+          
+          <FadeInStagger staggerDelay={0.1}>
+            <BentoGrid className="max-w-7xl mx-auto">
+              {SERVICES.map((s, i) => (
+                <FadeInStaggerItem key={s.t} className={i === 0 || i === 3 ? "md:col-span-2" : "md:col-span-1"}>
+                  <BentoGridItem
+                    title={s.t}
+                    description={s.d}
+                    header={
+                      <div className="flex flex-1 w-full h-full min-h-[6rem] rounded-xl bg-gradient-to-br from-neutral-100 to-neutral-200"></div>
+                    }
+                    icon={<div className="font-display text-3xl font-extrabold text-brand/30">0{i + 1}</div>}
+                  />
+                </FadeInStaggerItem>
+              ))}
+              <FadeInStaggerItem className="md:col-span-1">
+                <Link
+                  to="/services"
+                  className="h-full w-full p-8 rounded-3xl bg-dark text-white flex flex-col justify-between hover:bg-brand transition-colors group/link"
+                >
+                  <span className="text-xs font-bold uppercase tracking-widest opacity-70">Explore</span>
+                  <div className="flex items-end justify-between mt-12 group-hover/link:translate-x-2 transition-transform">
+                    <span className="font-display text-2xl font-bold leading-tight">All services →</span>
+                    <ArrowUpRight className="size-6" />
+                  </div>
+                </Link>
+              </FadeInStaggerItem>
+            </BentoGrid>
+          </FadeInStagger>
         </div>
       </section>
 
       {/* Pricing preview */}
       <section className="py-24 px-6 bg-slate-50 border-y border-[color:var(--color-border)]">
         <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-16 max-w-2xl mx-auto">
+          <FadeIn className="text-center mb-16 max-w-2xl mx-auto">
             <span className="text-xs font-bold uppercase tracking-widest text-brand">Packages</span>
             <h2 className="font-display text-4xl md:text-5xl font-extrabold mt-3 leading-[1.05]">
               Choose the level of system your business needs.
@@ -188,17 +206,19 @@ function Home() {
             <p className="mt-4 text-slate-500">
               Simple packages. Clear outcomes. No vague quoting.
             </p>
-          </div>
-          <div className="grid md:grid-cols-3 gap-8">
+          </FadeIn>
+          <FadeInStagger className="grid md:grid-cols-3 gap-8" staggerDelay={0.2}>
             {PACKAGES.map((p) => (
-              <PackageCard key={p.name} pkg={p} />
+              <FadeInStaggerItem key={p.name}>
+                <PackageCard pkg={p} />
+              </FadeInStaggerItem>
             ))}
-          </div>
-          <div className="text-center mt-10">
+          </FadeInStagger>
+          <FadeIn delay={0.4} className="text-center mt-10">
             <Link to="/pricing" className="text-sm font-semibold text-slate-600 hover:text-brand">
               Compare packages in detail →
             </Link>
-          </div>
+          </FadeIn>
         </div>
       </section>
 
@@ -207,7 +227,7 @@ function Home() {
       {/* Proof */}
       <section className="py-24 px-6">
         <div className="max-w-7xl mx-auto">
-          <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-12">
+          <FadeIn className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-12">
             <div>
               <span className="text-xs font-bold uppercase tracking-widest text-brand">Proof, not promises</span>
               <h2 className="font-display text-4xl md:text-5xl font-extrabold mt-3 leading-[1.05]">
@@ -217,28 +237,29 @@ function Home() {
             <Link to="/work" className="text-sm font-semibold text-slate-600 hover:text-brand">
               See all work →
             </Link>
-          </div>
-          <div className="grid md:grid-cols-3 gap-6">
+          </FadeIn>
+          <FadeInStagger className="grid md:grid-cols-3 gap-6" staggerDelay={0.15}>
             {SAMPLE_WORK.map((w) => (
-              <div
-                key={w.title}
-                className="p-8 rounded-3xl border border-[color:var(--color-border)] bg-white"
-              >
-                <span className="text-[11px] font-bold uppercase tracking-widest text-slate-400">
-                  Sample · {w.type}
-                </span>
-                <h3 className="font-display text-2xl font-bold mt-4 mb-3 text-dark">{w.title}</h3>
-                <p className="text-slate-500 text-sm leading-relaxed">{w.outcome}</p>
-              </div>
+              <FadeInStaggerItem key={w.title}>
+                <div className="p-8 rounded-3xl border border-[color:var(--color-border)] bg-white hover:-translate-y-1 hover:shadow-xl hover:border-brand/30 transition-all duration-300 h-full flex flex-col justify-between">
+                  <div>
+                    <span className="text-[11px] font-bold uppercase tracking-widest text-slate-400">
+                      Sample · {w.type}
+                    </span>
+                    <h3 className="font-display text-2xl font-bold mt-4 mb-3 text-dark">{w.title}</h3>
+                  </div>
+                  <p className="text-slate-500 text-sm leading-relaxed">{w.outcome}</p>
+                </div>
+              </FadeInStaggerItem>
             ))}
-          </div>
+          </FadeInStagger>
         </div>
       </section>
 
       {/* Why */}
       <section className="py-24 px-6 bg-slate-50 border-y border-[color:var(--color-border)]">
         <div className="max-w-7xl mx-auto grid md:grid-cols-2 gap-16">
-          <div>
+          <FadeIn direction="right">
             <span className="text-xs font-bold uppercase tracking-widest text-brand">Why StrateGen</span>
             <h2 className="font-display text-4xl md:text-5xl font-extrabold mt-3 leading-[1.05]">
               A studio, not a freelancer marketplace.
@@ -247,26 +268,26 @@ function Home() {
               StrateGen exists for business owners who want their digital presence to actually feel
               like the business they are running. Every project follows the same standard.
             </p>
-          </div>
-          <ul className="space-y-4">
+          </FadeIn>
+          <FadeInStagger className="space-y-4" staggerDelay={0.1}>
             {WHY.map((w, i) => (
-              <li
+              <FadeInStaggerItem
                 key={w}
-                className="flex gap-5 items-start py-3 border-b border-[color:var(--color-border)]"
+                className="flex gap-5 items-start py-3 border-b border-[color:var(--color-border)] group"
               >
-                <span className="font-display font-extrabold text-brand text-sm w-6">
+                <span className="font-display font-extrabold text-brand text-sm w-6 group-hover:scale-110 transition-transform">
                   0{i + 1}
                 </span>
-                <span className="font-semibold text-dark">{w}</span>
-              </li>
+                <span className="font-semibold text-dark group-hover:text-brand transition-colors">{w}</span>
+              </FadeInStaggerItem>
             ))}
-          </ul>
+          </FadeInStagger>
         </div>
       </section>
 
       {/* FAQ */}
       <section className="py-24 px-6">
-        <div className="max-w-3xl mx-auto">
+        <FadeIn className="max-w-3xl mx-auto">
           <div className="text-center mb-12">
             <span className="text-xs font-bold uppercase tracking-widest text-brand">FAQ</span>
             <h2 className="font-display text-4xl md:text-5xl font-extrabold mt-3 leading-[1.05]">
@@ -274,34 +295,34 @@ function Home() {
             </h2>
           </div>
           <FaqAccordion items={FAQ} />
-        </div>
+        </FadeIn>
       </section>
 
       {/* Final CTA */}
-      <section className="py-24 px-6">
-        <div className="max-w-5xl mx-auto bg-brand text-white rounded-[2.5rem] p-12 md:p-20 text-center">
-          <h2 className="font-display text-4xl md:text-5xl font-extrabold leading-tight">
+      <section className="py-24 px-6 overflow-hidden">
+        <FadeIn className="max-w-5xl mx-auto bg-brand text-white rounded-[2.5rem] p-12 md:p-20 text-center relative shadow-2xl">
+          <div className="absolute inset-0 opacity-10 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-white via-transparent to-transparent pointer-events-none mix-blend-overlay"></div>
+          <h2 className="font-display text-4xl md:text-5xl font-extrabold leading-tight relative z-10">
             Ready to make your business the obvious choice?
           </h2>
-          <p className="mt-6 text-white/80 max-w-xl mx-auto">
+          <p className="mt-6 text-white/80 max-w-xl mx-auto relative z-10">
             Choose a package, book a call and get a digital system built to help your business look
             serious and convert better.
           </p>
-          <div className="mt-10 flex flex-col sm:flex-row gap-4 justify-center">
-            <Link
-              to="/contact"
-              className="bg-white text-brand px-10 py-4 rounded-full font-bold text-lg shadow-xl"
-            >
-              Book a call
+          <div className="mt-10 flex flex-col sm:flex-row gap-4 justify-center relative z-10">
+            <Link to="/contact">
+              <ShimmerButton background="#ffffff" shimmerColor="rgba(0,0,0,0.1)" className="text-brand shadow-xl">
+                Book a call
+              </ShimmerButton>
             </Link>
             <Link
               to="/pricing"
-              className="px-10 py-4 rounded-full font-bold text-lg border border-white/40 hover:bg-white/10"
+              className="px-10 py-4 rounded-full font-bold text-lg border border-white/40 hover:bg-white/10 transition-colors"
             >
               View pricing
             </Link>
           </div>
-        </div>
+        </FadeIn>
       </section>
 
       <SiteFooter />
